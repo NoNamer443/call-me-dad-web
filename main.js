@@ -24,7 +24,7 @@ function onclick() {
         btn1.textContent = texts[1];
     }
     alert("乖儿子！");
-    window.close();
+    location.href = "about:blank";
 };
 
 btn1.addEventListener("click", onclick);
