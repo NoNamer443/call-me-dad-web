@@ -3,29 +3,34 @@
 const btn1 = document.getElementById("btn1");
 const btn2 = document.getElementById("btn2");
 const texts = ["爸爸", "不叫"];
+const showText = "乖儿子！";
 
 btn1.textContent = texts[0];
 btn2.textContent = texts[1];
 
+function onMouseEnter(enteredBtn, otherBtn) {
+    enteredBtn.textContent = texts[0];
+    otherBtn.textContent = texts[1];
+}
+
 btn1.addEventListener("mouseenter", () => {
-    btn1.textContent = texts[0];
-    btn2.textContent = texts[1];
+    onMouseEnter(btn1, btn2);
 });
 btn2.addEventListener("mouseenter", () => {
-    btn1.textContent = texts[1];
-    btn2.textContent = texts[0];
+    onMouseEnter(btn2, btn1);
 });
 
-function onclick() {
-    this.textContent = texts[0];
-    if (this === btn1) {
-        btn2.textContent = texts[1];
-    } else {
-        btn1.textContent = texts[1];
-    }
-    alert("乖儿子！");
-    location.href = "about:blank";
-};
+function onClick(clickedBtn, otherBtn) {
+    onMouseEnter(clickedBtn, otherBtn);
+    setTimeout(() => {  // 以便在弹窗之前刷新文本
+        alert(showText);
+        location.href = "about:blank";
+    }, 0);
+}
 
-btn1.addEventListener("click", onclick);
-btn2.addEventListener("click", onclick);
+btn1.addEventListener("click", () => {
+    onClick(btn1, btn2);
+});
+btn2.addEventListener("click", () => {
+    onClick(btn2, btn1);
+});
