@@ -24,7 +24,7 @@ function onClick(clickedBtn, otherBtn) {
     onMouseEnter(clickedBtn, otherBtn);
     setTimeout(() => {  // 以便在弹窗之前刷新文本
         alert(showText);
-        location.href = "about:blank";
+        location.href = "https://www.bilibili.com/video/BV1GJ411x7h7/";
     }, 0);
 }
 
