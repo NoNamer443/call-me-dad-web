@@ -3,6 +3,7 @@
 const btn1 = document.getElementById("btn1");
 const btn2 = document.getElementById("btn2");
 const texts = ["爸爸", "不叫"];
+Object.freeze(texts);
 const showText = "乖儿子！";
 
 btn1.textContent = texts[0];
